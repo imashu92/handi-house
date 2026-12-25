@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
   <rect width="1200" height="700" fill="#ffe4d6"/>
   <circle cx="600" cy="350" r="200" fill="#e65100" opacity="0.15"/>
-  <text x="600" y="340" font-family="Arial, sans-serif" font-size="32" fill="#bf360c" text-anchor="middle" font-weight="bold">Swad Restaurant</text>
+  <text x="600" y="340" font-family="Arial, sans-serif" font-size="32" fill="#bf360c" text-anchor="middle" font-weight="bold">Handi House</text>
   <text x="600" y="380" font-family="Arial, sans-serif" font-size="20" fill="#e65100" text-anchor="middle">Pure Veg Thali - Hero Image</text>
   <text x="600" y="410" font-family="Arial, sans-serif" font-size="16" fill="#888" text-anchor="middle">Replace with real photo</text>
 </svg>

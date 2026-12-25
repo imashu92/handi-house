@@ -1,5 +1,5 @@
 /* =========================================
-   Swad Restaurant - Script
+   Handi House - Script
    ========================================= */
 
 // Mobile menu toggle
@@ -37,8 +37,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // WhatsApp order message helper
 function orderOnWhatsApp(itemName, price) {
-  const phone = '919999999999';
-  const message = `Hello Swad Restaurant, I want to order: ${itemName} (${price}). Please confirm.`;
+  const phone = '918908568578';
+  const message = `Hello Handi House, I want to order: ${itemName} (${price}). Please confirm.`;
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
 }
 

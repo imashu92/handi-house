@@ -2,14 +2,16 @@
 
 A fast, mobile-friendly website for a pure-veg family restaurant in **Shipur, Uttar Pradesh 221020**.
 
+## The idea: one day at Handi House
+
+The home page is one day in the kitchen, from 8 AM to 11 PM, and scrolling is what cooks the food. Chai pours, bhature puff up, the thali fills one bowl at a time, a samosa breaks open, the lid lifts off the biryani and gulab jamuns drop into syrup. Dishes you add fall into a brass handi, which sends the order on WhatsApp.
+
 ## Features
 
-- Pure vegetarian Indian menu with category filters
-- WhatsApp ordering (the most popular ordering channel in India)
-- Affordable pricing display
-- Responsive design for phones, tablets and desktop
-- Contact form that opens WhatsApp with pre-filled details
-- Hindi + English touches
+- Photoreal dishes that move with the scroll, on phones and desktop
+- One cart shared by the home and menu pages, sent as a ready-written WhatsApp message
+- Menu filters, and a contact form that opens WhatsApp with the details filled in
+- Falls back to photos for reduced motion, data saver, older browsers and no JavaScript
 
 ## Pages
 
@@ -31,17 +33,22 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Contact details on the site
+Use the local server for the home page: browsers block the dish films when the file is opened directly.
 
-- **Restaurant:** Handi House
-- **Phone / WhatsApp:** +91 89085 68578 (`918908568578`)
-- **Address:** Shipur, Uttar Pradesh 221020
+## Changing things
 
-To change any of these, search the HTML files for the values above.
+| To change | Edit |
+|-----------|------|
+| Dish names, prices, descriptions, WhatsApp number | `js/menu.js` (the home page chapters also carry the price in `index.html` for visitors without JavaScript) |
+| A menu photo | `images/menu/<id>.webp`, square with a transparent background |
+| Phone number, address, hours | search the four HTML files, and the hours line at the end of `js/site.js` |
+| Colours and layout | `css/site.css` |
 
-## Images
+## How the dishes move
 
-The `images/` folder currently contains placeholder `.svg` files. Replace them with real photos and update the file extension in the HTML if needed.
+Each dish is a short film cut into numbered transparent frames in `images/film/<dish>/`: `d/` for desktop, `m/` for phones, and `still.webp` as the fallback photo. `js/day.js` draws the frame that matches the scroll position. A dish is only downloaded when you get near it: about 0.5 MB each on a phone, 2 to 3.5 MB on desktop.
+
+The dish photos and films were made with AI (Google Gemini). Swap in real photos of the restaurant's own food where you can.
 
 ## Automatic deployment (GitHub Pages)
 

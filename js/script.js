@@ -37,7 +37,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // WhatsApp order message helper
 function orderOnWhatsApp(itemName, price) {
-  const phone = '918908568578';
+  const phone = '919918246005';
   const message = `Hello Handi House, I want to order: ${itemName} (${price}). Please confirm.`;
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
 }

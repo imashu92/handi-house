@@ -1,6 +1,6 @@
-# Swad Restaurant — Website
+# Handi House — Website
 
-A fast, mobile-friendly website for a pure-veg family restaurant in a tier-3 Indian city.
+A fast, mobile-friendly website for a pure-veg family restaurant in **Shipur, Uttar Pradesh 221020**.
 
 ## Features
 
@@ -31,16 +31,43 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Customize before going live
+## Contact details on the site
 
-1. **Phone / WhatsApp** — search for `919999999999` in all HTML files and replace with your real number.
-2. **Address** — update "Main Market Road, Near Bus Stand, Your Town, Uttar Pradesh" in the footer of all pages.
-3. **Images** — replace the placeholder `images/*.svg` files with real photos. Keep the same filenames (update the `.svg` extension in HTML if you switch to `.jpg`/`.png`).
-4. **Menu items & prices** — edit `menu.html`.
+- **Restaurant:** Handi House
+- **Phone / WhatsApp:** +91 89085 68578 (`918908568578`)
+- **Address:** Shipur, Uttar Pradesh 221020
 
-## Deploy
+To change any of these, search the HTML files for the values above.
 
-See [DEPLOY.md](DEPLOY.md).
+## Images
+
+The `images/` folder currently contains placeholder `.svg` files. Replace them with real photos and update the file extension in the HTML if needed.
+
+## Automatic deployment (GitHub Pages)
+
+This repo uses **GitHub Actions + GitHub Pages** with two environments:
+
+| Branch | URL | Purpose |
+|--------|-----|---------|
+| `main` | https://imashu92.github.io/handi-house/ | Public production site |
+| `develop` | https://imashu92.github.io/handi-house/staging/ | Internal staging / test site |
+
+How it works:
+
+- Pushing or merging to **`develop`** automatically updates the **staging preview**.
+- Merging **`develop` → `main`** automatically updates the **public site**.
+- Workflow file: `.github/workflows/deploy.yml`
+- Both environments are served from the `gh-pages` branch:
+  - `/` → production (always built from `main`)
+  - `/staging/` → preview (built from `develop`, with a STAGING banner)
+
+### Recommended workflow
+
+1. Branch off `develop` → make changes → commit.
+2. Open a PR into `develop` (or push to `develop`) → check the staging URL.
+3. Open a PR `develop` → `main`, review, merge → public site updates automatically.
+
+See [DEPLOY.md](DEPLOY.md) for full details.
 
 ## License
 

@@ -1,89 +1,85 @@
-# Deploying the Website (Free, Open Source)
+# Deployment Guide — Handi House
 
-This is a static website (plain HTML/CSS/JS), so it can be hosted for **free** in many ways.
+The site deploys automatically to **GitHub Pages** using **GitHub Actions**.
 
----
+## Live URLs
 
-## Option 1: GitHub Pages (recommended, free forever)
+| Environment | Branch | URL |
+|-------------|--------|-----|
+| Production (public) | `main` | https://imashu92.github.io/handi-house/ |
+| Staging (internal test) | `develop` | https://imashu92.github.io/handi-house/staging/ |
 
-### One-time setup with GitHub CLI
+The staging site shows a fixed **STAGING PREVIEW** banner at the bottom so it is never confused with the live site.
+
+## How the pipeline works
+
+Workflow file: `.github/workflows/deploy.yml`
+
+- **Trigger:** push to `main` or `develop` (also manual via **Actions → Deploy website → Run workflow**).
+- **Publish target:** the `gh-pages` branch. GitHub Pages is configured to serve from `gh-pages` (root).
+- **Folder layout on `gh-pages`:**
+
+```
+gh-pages branch/
+├── index.html, menu.html, about.html, contact.html
+├── css/  js/  images/
+├── .nojekyll
+└── staging/               ← copy of the develop branch build
+    ├── index.html ...
+    ├── css/  js/  images/
+```
+
+- **`main` push** → writes the production site to the root and leaves `staging/` untouched.
+- **`develop` push** → writes the develop site to `staging/` and refreshes the root from `main` so the live site never goes down.
+- A concurrency group (`pages-deploy`) serializes runs so the two branches cannot race each other.
+- All links and asset paths in the site are relative, so the site works correctly both at `/` and at `/staging/`.
+- `GITHUB_TOKEN` is used to commit back to `gh-pages` (workflow permission: `contents: write`).
+
+## Recommended day-to-day workflow
 
 ```bash
-cd swad-restaurant
-git init
+# 1. Start from develop
+git checkout develop
+git pull
+
+# 2. Create a feature branch
+git checkout -b feature/my-change
+
+# 3. Make changes, commit, push
 git add .
-git commit -m "Initial website"
-gh repo create swad-restaurant --public --source=. --push
+git commit -m "Describe your change"
+git push -u origin feature/my-change
+
+# 4. Open a PR: feature/my-change -> develop
+#    Merge it -> staging auto-updates
+#    Test: https://imashu92.github.io/handi-house/staging/
+
+# 5. Open a PR: develop -> main
+#    Review, merge -> production auto-updates
+#    Live: https://imashu92.github.io/handi-house/
 ```
 
-Then enable Pages:
+GitHub Pages usually rebuilds within ~30–60 seconds after the workflow pushes to `gh-pages`.
 
-```bash
-gh api -X POST repos/<your-username>/swad-restaurant/pages \
-  -f "source[branch]=main" -f "source[path]=/"
-```
+## One-time setup (already done for this repo)
 
-Your site will be live at:
+1. Repo is public with `main` as default branch.
+2. Actions workflow permission set to **Read and write**:
+   ```bash
+   gh api -X PUT repos/imashu92/handi-house/actions/permissions/workflow \
+     -F default_workflow_permissions=write -F can_approve_pull_request_reviews=false
+   ```
+3. First workflow run creates the `gh-pages` branch (with production at root + staging in `/staging/`).
+4. GitHub Pages source is set to the `gh-pages` branch, folder `/`:
+   ```bash
+   gh api -X PUT repos/imashu92/handi-house/pages \
+     -f "source[branch]=gh-pages" -f "source[path]=/"
+   ```
 
-```
-https://<your-username>.github.io/swad-restaurant/
-```
+## Custom domain (optional)
 
-### Without GitHub CLI (web UI)
+Buy a `.in` or `.com` domain, then in **Settings → Pages → Custom domain** add it and create the CNAME record at your registrar. HTTPS is available for free.
 
-1. Create a new **public** repo named `swad-restaurant` on github.com.
-2. Upload the files (or `git push`).
-3. Go to **Settings → Pages**.
-4. Under **Source**, select branch **main** and folder **/(root)**, then **Save**.
-5. Wait ~1 minute; the URL appears on that page.
+## Need to force a redeploy?
 
-### Custom domain later
-
-Buy a `.in` or `.com` domain (₹400–₹900/yr), then in **Settings → Pages → Custom domain** add it and create a CNAME record at your registrar.
-
----
-
-## Option 2: Netlify (drag & drop, no CLI)
-
-1. Go to https://app.netlify.com/drop
-2. Drag the `swad-restaurant` folder onto the page.
-3. It goes live instantly with a URL like `https://random-name.netlify.app`.
-4. Free SSL included. You can later connect your own domain.
-
----
-
-## Option 3: Cloudflare Pages
-
-1. Push the repo to GitHub (as above).
-2. Go to https://dash.cloudflare.com → **Workers & Pages → Create → Pages**.
-3. Connect the GitHub repo.
-4. Build command: (leave empty) · Output directory: `/`
-5. Deploy — free SSL + fast CDN.
-
----
-
-## Option 4: Vercel
-
-1. Push the repo to GitHub.
-2. Go to https://vercel.com/new → import the repo.
-3. Framework preset: **Other**. Deploy.
-
----
-
-## After deploying — share it!
-
-- Add the link to your **Google Business Profile** (huge for local search).
-- Put the link on your **WhatsApp Business** catalog and Instagram bio.
-- Print it on **QR codes** for tables and flyers.
-
-## Updating the site later
-
-```bash
-cd swad-restaurant
-# make your edits...
-git add .
-git commit -m "Update menu prices"
-git push
-```
-
-GitHub Pages will automatically rebuild in ~30 seconds.
+Go to **GitHub → Actions → Deploy website → Run workflow**, choose the branch, and run.

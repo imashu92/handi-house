@@ -325,6 +325,11 @@ img {
   margin-bottom: 8px;
 }
 
+.dish-info .tag.nonveg {
+  background: #ffebee;
+  color: #c62828;
+}
+
 .dish-info h3 {
   font-size: 1.1rem;
   margin-bottom: 6px;

@@ -49,8 +49,8 @@ This repo uses **GitHub Actions + GitHub Pages** with two environments:
 
 | Branch | URL | Purpose |
 |--------|-----|---------|
-| `main` | https://imashu92.github.io/swad-restaurant/ | Public production site |
-| `develop` | https://imashu92.github.io/swad-restaurant/staging/ | Internal staging / test site |
+| `main` | https://imashu92.github.io/handi-house/ | Public production site |
+| `develop` | https://imashu92.github.io/handi-house/staging/ | Internal staging / test site |
 
 How it works:
 

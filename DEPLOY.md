@@ -6,8 +6,8 @@ The site deploys automatically to **GitHub Pages** using **GitHub Actions**.
 
 | Environment | Branch | URL |
 |-------------|--------|-----|
-| Production (public) | `main` | https://imashu92.github.io/swad-restaurant/ |
-| Staging (internal test) | `develop` | https://imashu92.github.io/swad-restaurant/staging/ |
+| Production (public) | `main` | https://imashu92.github.io/handi-house/ |
+| Staging (internal test) | `develop` | https://imashu92.github.io/handi-house/staging/ |
 
 The staging site shows a fixed **STAGING PREVIEW** banner at the bottom so it is never confused with the live site.
 
@@ -52,11 +52,11 @@ git push -u origin feature/my-change
 
 # 4. Open a PR: feature/my-change -> develop
 #    Merge it -> staging auto-updates
-#    Test: https://imashu92.github.io/swad-restaurant/staging/
+#    Test: https://imashu92.github.io/handi-house/staging/
 
 # 5. Open a PR: develop -> main
 #    Review, merge -> production auto-updates
-#    Live: https://imashu92.github.io/swad-restaurant/
+#    Live: https://imashu92.github.io/handi-house/
 ```
 
 GitHub Pages usually rebuilds within ~30–60 seconds after the workflow pushes to `gh-pages`.
@@ -66,13 +66,13 @@ GitHub Pages usually rebuilds within ~30–60 seconds after the workflow pushes 
 1. Repo is public with `main` as default branch.
 2. Actions workflow permission set to **Read and write**:
    ```bash
-   gh api -X PUT repos/imashu92/swad-restaurant/actions/permissions/workflow \
+   gh api -X PUT repos/imashu92/handi-house/actions/permissions/workflow \
      -F default_workflow_permissions=write -F can_approve_pull_request_reviews=false
    ```
 3. First workflow run creates the `gh-pages` branch (with production at root + staging in `/staging/`).
 4. GitHub Pages source is set to the `gh-pages` branch, folder `/`:
    ```bash
-   gh api -X PUT repos/imashu92/swad-restaurant/pages \
+   gh api -X PUT repos/imashu92/handi-house/pages \
      -f "source[branch]=gh-pages" -f "source[path]=/"
    ```
 

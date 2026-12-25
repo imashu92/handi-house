@@ -1,0 +1,94 @@
+name: Deploy website
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Serialize deployments so production and staging never overwrite each other.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect branch
+        id: target
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "develop" ]; then
+            echo "is_staging=true" >> "$GITHUB_OUTPUT"
+            echo "Deploying develop -> staging preview"
+          else
+            echo "is_staging=false" >> "$GITHUB_OUTPUT"
+            echo "Deploying main -> production site"
+          fi
+
+      - name: Prepare site files
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/site
+          mkdir -p /tmp/site/root /tmp/site/staging
+
+          git fetch origin refs/heads/main:refs/remotes/origin/main --force
+
+          # Production files always come from main
+          git archive refs/remotes/origin/main \
+            index.html menu.html about.html contact.html css js images \
+            | tar -x -C /tmp/site/root
+
+          # Staging files come from develop, with a visible preview banner
+          if [ "${{ steps.target.outputs.is_staging }}" = "true" ]; then
+            cp -r index.html menu.html about.html contact.html css js images /tmp/site/staging/
+            for f in /tmp/site/staging/*.html; do
+              sed -i 's|<body>|<body>\n<div style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#111;color:#fff;text-align:center;padding:8px 10px;font-family:Arial,sans-serif;font-size:13px">STAGING PREVIEW — develop branch (internal testing only)</div>|' "$f"
+            done
+          fi
+
+      - name: Publish to gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages --force
+            git checkout -B gh-pages refs/remotes/origin/gh-pages
+          else
+            git checkout --orphan gh-pages
+            git rm -rf --cached . >/dev/null 2>&1 || true
+            find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          fi
+
+          # Refresh production files at the root, keeping the staging folder intact
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name 'staging' -exec rm -rf {} +
+          cp -r /tmp/site/root/. .
+
+          # Update staging only when deploying the develop branch
+          if [ "${{ steps.target.outputs.is_staging }}" = "true" ]; then
+            rm -rf staging
+            mkdir -p staging
+            cp -r /tmp/site/staging/. staging/
+          fi
+
+          touch .nojekyll
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+            exit 0
+          fi
+
+          git commit -m "Deploy ${GITHUB_REF_NAME} to GitHub Pages"
+          git push origin gh-pages

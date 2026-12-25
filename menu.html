@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Swad Restaurant</title>
+  <meta name="description" content="Swad Restaurant menu - veg thali, paneer dishes, chole bhature, biryani, snacks, sweets and more at affordable prices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .menu-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 35px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s;
+      color: var(--text);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #fff3ec;
+    }
+    .menu-section {
+      margin-bottom: 50px;
+    }
+    .menu-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+    }
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .menu-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .menu-item img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .menu-item-info {
+      flex: 1;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .menu-item h4 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .menu-item .price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .menu-item .tag {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .menu-item p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+    .order-btn {
+      background: var(--whatsapp);
+      color: var(--white);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.3s;
+    }
+    .order-btn:hover {
+      background: #1ea855;
+    }
+    .cta-banner {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+    .cta-banner h2 {
+      color: var(--white);
+      margin-bottom: 12px;
+      font-size: 1.6rem;
+    }
+    .cta-banner p {
+      color: #ffe4d6;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    .nav-links a.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">
+        <span>SWAD</span> <span class="logo-sub">RESTAURANT</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="https://wa.me/919999999999" class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M1 0C0.4 0 0 0.4 0 1v22c0 0.6 0.4 1 1 1h22c0.6 0 1-0.4 1-1V1c0-0.6-0.4-1-1-1H1zm19.5 3.3c-.4-3.6-3.8-6.6-7.9-6.6C2.7 3.3 0 5.9 0 9.6c0 3.2 2.2 6 5.2 6.8 0.4 0.1 0.8 0.1 1.2 0.1 0.9 0 1.8-0.1 2.5-0.3 1.1 0.7 2.5 1.1 4 1.1 2.1 0 4.1-0.7 5.7-1.8 1.4-1 2.5-2.4 3.2-4.1 1-2.1 1.4-4.4 1.1-6.6 0-0.3 0-0.5-0.1-0.8-0.2-1.2-0.7-2.3-1.5-3.1-1.6-1.7-3.6-2.4-5.6-2.4-0.9 0-1.8 0.1-2.6 0.3-2.5 0.6-4.6 2.3-5.8 4.6-1.2 2.4-1.5 4.9-1.1 7.4 0.5 2.6 1.8 4.8 3.6 6.2 1.4 1.1 2.9 1.7 4.5 1.7 0.5 0 1 0 1.4-0.1 1.3-0.3 2.4-0.9 3.4-1.6 0.8-0.6 1.5-1.4 2-2.4 0.5-0.9 0.7-1.9 0.7-3v-0.1c0-0.4 0-0.8-0.1-1.2 0-0.3-0.1-0.7-0.2-1s-0.2-0.7-0.3-1c-0.1-0.6-0.2-1.2-0.5-1.7l-0.2-0.5c-0.2-0.6-0.4-1.1-0.7-1.6-0.3-0.5-0.5-1.1-0.8-1.5-0.3-0.5-0.7-1-1.1-1.4-0.4-0.4-0.8-0.8-1.3-1-0.5-0.3-1.1-0.5-1.6-0.7-0.5-0.2-1-0.4-1.5-0.5-1-0.2-2-0.2-3.1 0-0.4 0.1-0.9 0.2-1.3 0.4-0.4 0.1-0.9 0-1.3-0.2s-0.6-0.3-1-0.3c-1-0.1-2 0.1-2.9 0.5-1 0.4-1.9 1-2.6 1.8-0.7 0.7-1.2 1.6-1.6 2.6s-0.5 2-0.5 3.1c0 0.2 0 0.4 0 0.6s0 0.4 0.1 0.6c0.1 0.5 0.2 1 0.4 1.5s0.4 0.9 0.7 1.3c0.2 0.4 0.5 0.7 0.8 1 0.3 0.3 0.7 0.6 1.1 0.8 0.4 0.2 0.8 0.4 1.2 0.5 0.3 0.1 0.7 0.1 1 0.1 0.8 0 1.6-0.2 2.3-0.5 0.6-0.3 1.2-0.7 1.7-1.2s1-1.1 1.3-1.8c0.3-0.6 0.5-1.3 0.6-2 0.1-0.7 0.1-1.4 0-2.1-0.1-0.6-0.3-1.2-0.5-1.7-0.2-0.5-0.4-1-0.7-1.5-0.2-0.4-0.5-0.9-0.8-1.2s-0.7-0.7-1-0.9c-0.3-0.2-0.6-0.4-0.9-0.5-0.4-0.1-0.8-0.2-1.2-0.3-0.3-0.1-0.7-0.1-1-0.2-0.8-0.3-1.5-0.8-2.1-1.4-0.6-0.5-1.1-1.1-1.5-1.8-0.4-0.7-0.6-1.5-0.7-2.2-0.1-0.7-0.1-1.5 0-2.2 0.2-0.7 0.4-1.4 0.7-2 0.4-0.7 0.8-1.3 1.3-1.8 0.6-0.5 1.2-0.9 1.9-1.2 0.7-0.3 1.5-0.5 2.2-0.6 0.7-0.2 1.4-0.2 2.1-0.2 0.8 0 1.5 0.1 2.3 0.4s1.4 0.7 1.9 1.2c0.5 0.5 0.9 1.1 1.2 1.8 0.4 0.6 0.6 1.3 0.7 2 0.1 0.7 0.1 1.4 0 2.1-0.1 0.7-0.2 1.4-0.4 2-0.2 0.6-0.5 1.2-0.9 1.7-0.4 0.5-0.7 1.1-1 1.7-0.3 0.6-0.4 1.3-0.5 2-0.1 0.7-0.1 1.4 0 2.1 0.1 0.7 0.3 1.4 0.6 2 0.3 0.7 0.7 1.3 1.2 1.8 0.5 0.5 1 0.9 1.6 1.2 0.6 0.4 1.2 0.7 1.9 0.9 0.7 0.2 1.4 0.4 2.2 0.4 0.8 0 1.6-0.2 2.3-0.5 0.7-0.4 1.3-0.9 1.8-1.5 0.4-0.6 0.7-1.3 0.9-2 0.2-0.7 0.3-1.5 0.2-2.2 0-0.7-0.2-1.5-0.5-2.1-0.3-0.6-0.7-1.2-1.1-1.7-0.4-0.5-0.9-0.9-1.4-1.3-0.5-0.4-1-0.8-1.6-1-0.6-0.3-1.3-0.4-1.9-0.6-0.6-0.2-1.2-0.3-1.9-0.3-0.7 0-1.4 0.1-2.1 0.4-0.7 0.2-1.3 0.6-1.8 1.1-0.5 0.4-0.9 1-1.2 1.6-0.3 0.6-0.4 1.3-0.4 2 0 0.7 0.1 1.4 0.4 2s0.6 1.1 1 1.5c0.4 0.4 0.9 0.7 1.4 0.9 0.5 0.2 1 0.4 1.6 0.5 0.3 0.1 0.7 0.1 1 0.1 0.8 0 1.6-0.2 2.3-0.5 0.6-0.3 1.2-0.7 1.7-1.2s1-1.1 1.3-1.8c0.3-0.6 0.5-1.3 0.6-2 0.1-0.7 0.1-1.4 0-2.1-0.1-0.6-0.3-1.2-0.5-1.7-0.2-0.5-0.4-1-0.7-1.5-0.2-0.4-0.5-0.9-0.8-1.2s-0.7-0.7-1-0.9c-0.3-0.2-0.6-0.4-0.9-0.5-0.4-0.1-0.8-0.2-1.2-0.3-0.3-0.1-0.7-0.1-1-0.2-0.8-0.3-1.5-0.8-2.1-1.4-0.6-0.5-1.1-1.1-1.5-1.8-0.4-0.7-0.6-1.5-0.7-2.2-0.1-0.7-0.1-1.5 0-2.2 0.2-0.7 0.4-1.4 0.7-2 0.4-0.7 0.8-1.3 1.3-1.8 0.6-0.5 1.2-0.9 1.9-1.2 0.7-0.3 1.5-0.5 2.2-0.6 0.7-0.2 1.4-0.2 2.1-0.2 0.8 0 1.5 0.1 2.3 0.4s1.4 0.7 1.9 1.2c0.5 0.5 0.9 1.1 1.2 1.8 0.4 0.6 0.6 1.3 0.7 2 0.1 0.7 0.1 1.4 0 2.1-0.1 0.7-0.2 1.4-0.4 2-0.2 0.6-0.5 1.2-0.9 1.7-0.4 0.5-0.7 1.1-1 1.7-0.3 0.6-0.4 1.3-0.5 2-0.1 0.7-0.1 1.4 0 2.1 0.1 0.7 0.3 1.4 0.6 2 0.3 0.7 0.7 1.3 1.2 1.8 0.5 0.5 1 0.9 1.6 1.2 0.6 0.4 1.2 0.7 1.9 0.9 0.7 0.2 1.4 0.4 2.2 0.4 0.8 0 1.6-0.2 2.3-0.5 0.7-0.4 1.3-0.9 1.8-1.5 0.4-0.6 0.7-1.3 0.9-2 0.2-0.7 0.3-1.5 0.2-2.2 0-0.7-0.2-1.5-0.5-2.1-0.3-0.6-0.7-1.2-1.1-1.7-0.4-0.5-0.9-0.9-1.4-1.3-0.5-0.4-1-0.8-1.6-1-0.6-0.3-1.3-0.4-1.9-0.6-0.6-0.2-1.2-0.3-1.9-0.3-0.7 0-1.4 0.1-2.1 0.4-0.7 0.2-1.3 0.6-1.8 1.1-0.5 0.4-0.9 1-1.2 1.6-0.3 0.6-0.4 1.3-0.4 2 0 0.7 0.1 1.4 0.4 2s0.6 1.1 1 1.5c0.4 0.4 0.9 0.7 1.4 0.9 0.5 0.2 1 0.4 1.6 0.5 0.3 0.1 0.7 0.1 1 0.1 0.8 0 1.6-0.2 2.3-0.5 0.6-0.3 1.2-0.7 1.7-1.2s1-1.1 1.3-1.8c0.3-0.6 0.5-1.3 0.6-2 0.1-0.7 0.1-1.4 0-2.1-0.1-0.6-0.3-1.2-0.5-1.7-0.2-0.5-0.4-1-0.7-1.5-0.2-0.4-0.5-0.9-0.8-1.2s-0.7-0.7-1-0.9c-0.3-0.2-0.6-0.4-0.9-0.5-0.4-0.1-0.8-0.2-1.2-0.3-0.3-0.1-0.7-0.1-1-0.2-0.8-0.3-1.5-0.8-2.1-1.4-0.6-0.5-1.1-1.1-1.5-1.8-0.4-0.7-0.6-1.5-0.7-2.2-0.1-0.7-0.1-1.5 0-2.2 0.2-0.7 0.4-1.4 0.7-2 0.4-0.7 0.8-1.3 1.3-1.8 0.6-0.5 1.2-0.9 1.9-1.2 0.7-0.3 1.5-0.5 2.2-0.6 0.7-0.2 1.4-0.2 2.1-0.2z" fill="#fff"/>
+        </svg>
+        Order on WhatsApp
+      </a>
+      <button class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Menu Header -->
+  <section class="hero" style="background: linear-gradient(135deg, #fff5f1 0%, #ffe4d6 100%); text-align: center; padding: 60px 20px;">
+    <div class="hero-content">
+      <span class="badge">100% Vegetarian</span>
+      <h1>Our Menu</h1>
+      <p>Delicious North Indian thali, snacks and sweets at pocket-friendly prices.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="menu-filter">
+      <button class="filter-btn active" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="main">Main Course</button>
+      <button class="filter-btn" data-filter="thali">Thali & Combos</button>
+      <button class="filter-btn" data-filter="snacks">Snacks</button>
+      <button class="filter-btn" data-filter="sweets">Sweets & Drinks</button>
+    </div>
+
+    <!-- Main Course -->
+    <div class="menu-section" data-category="main">
+      <h3>🍛 Main Course</h3>
+      <div class="menu-items">
+        <div class="menu-item" data-category="main">
+          <img src="images/dish1.svg" alt="Paneer Butter Masala" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Paneer Butter Masala</h4>
+              <span class="price">₹140</span>
+            </div>
+            <p>Soft cottage cheese in rich, creamy tomato gravy with butter.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Paneer Butter Masala', '₹140')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="main">
+          <img src="images/dish4.svg" alt="Veg Biryani" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Veg Dum Biryani</h4>
+              <span class="price">₹110</span>
+            </div>
+            <p>Fragrant basmati rice cooked with mixed vegetables and aromatic spices.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Veg Dum Biryani', '₹110')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="main">
+          <img src="images/dish5.svg" alt="Dal Makhani" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Dal Makhani</h4>
+              <span class="price">₹90</span>
+            </div>
+            <p>Slow-cooked black lentils with cream and traditional tempering.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Dal Makhani', '₹90')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="main">
+          <img src="images/dish6.svg" alt="Paneer Tikka" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Paneer Tikka</h4>
+              <span class="price">₹130</span>
+            </div>
+            <p>Grilled cottage cheese cubes marinated in spiced yogurt and herbs.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Paneer Tikka', '₹130')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="main">
+          <img src="images/dish7.svg" alt="Aloo Paratha" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Aloo Paratha</h4>
+              <span class="price">₹50</span>
+            </div>
+            <p>Stuffed potato flatbread served with butter and pickle.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Aloo Paratha', '₹50')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="main">
+          <img src="images/dish8.svg" alt="Mix Veg" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Mix Vegetable</h4>
+              <span class="price">₹80</span>
+            </div>
+            <p>Seasonal mixed vegetables cooked in onion-tomato gravy.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Mix Vegetable', '₹80')">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thali -->
+    <div class="menu-section" data-category="thali">
+      <h3>🍱 Thali & Combos</h3>
+      <div class="menu-items">
+        <div class="menu-item" data-category="thali">
+          <img src="images/dish2.svg" alt="Special Veg Thali" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Special Veg Thali</h4>
+              <span class="price">₹99</span>
+            </div>
+            <p>Dal, sabzi, rice, 3 roti, salad, pickle & sweet. Unlimited roti refill.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Special Veg Thali', '₹99')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="thali">
+          <img src="images/dish9.svg" alt="Rajasthani Thali" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Rajasthani Thali</h4>
+              <span class="price">₹149</span>
+            </div>
+            <p>Dal baati churma, gatte ki sabzi, ker sangri, bajra roti & sweet.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Rajasthani Thali', '₹149')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="thali">
+          <img src="images/dish10.svg" alt="Student Combo" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Student Combo</h4>
+              <span class="price">₹60</span>
+            </div>
+            <p>Rice, dal, sabzi & 2 roti. Budget-friendly meal for students.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Student Combo', '₹60')">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Snacks -->
+    <div class="menu-section" data-category="snacks">
+      <h3>🥨 Snacks & Street Food</h3>
+      <div class="menu-items">
+        <div class="menu-item" data-category="snacks">
+          <img src="images/dish3.svg" alt="Chole Bhature" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Chole Bhature</h4>
+              <span class="price">₹70</span>
+            </div>
+            <p>Spicy chickpea curry with fluffy deep-fried bread.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Chole Bhature', '₹70')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="snacks">
+          <img src="images/dish11.svg" alt="Samosa" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Samosa (2 pcs)</h4>
+              <span class="price">₹20</span>
+            </div>
+            <p>Crispy potato-filled pastries served with tamarind chutney.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Samosa', '₹20')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="snacks">
+          <img src="images/dish12.svg" alt="Pakora" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Onion Pakora</h4>
+              <span class="price">₹40</span>
+            </div>
+            <p>Crispy onion fritters with gram flour, best with tea.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Onion Pakora', '₹40')">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sweets -->
+    <div class="menu-section" data-category="sweets">
+      <h3>🍬 Sweets & Drinks</h3>
+      <div class="menu-items">
+        <div class="menu-item" data-category="sweets">
+          <img src="images/dish13.svg" alt="Gulab Jamun" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Gulab Jamun (2 pcs)</h4>
+              <span class="price">₹30</span>
+            </div>
+            <p>Soft milk-solid dumplings soaked in sugar syrup.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Gulab Jamun', '₹30')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="sweets">
+          <img src="images/dish14.svg" alt="Masala Chai" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Masala Chai</h4>
+              <span class="price">₹10</span>
+            </div>
+            <p>Hot spiced Indian tea served in a traditional kulhad.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Masala Chai', '₹10')">Order Now</button>
+          </div>
+        </div>
+        <div class="menu-item" data-category="sweets">
+          <img src="images/dish15.svg" alt="Lassi" loading="lazy">
+          <div class="menu-item-info">
+            <span class="tag">Veg</span>
+            <div class="menu-item-header">
+              <h4>Sweet Lassi</h4>
+              <span class="price">₹25</span>
+            </div>
+            <p>Chilled yogurt drink, sweetened and topped with malai.</p>
+            <button class="order-btn" onclick="orderOnWhatsApp('Sweet Lassi', '₹25')">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <h2>Hungry? Order Now!</h2>
+      <p>Call us or message on WhatsApp for home delivery and takeaway.</p>
+      <a href="https://wa.me/919999999999" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp Order</a>
+      <a href="tel:+919999999999" class="btn btn-outline">Call Restaurant</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="logo">SWAD <span class="logo-sub">RESTAURANT</span></div>
+        <p>Pure vegetarian family restaurant serving authentic Indian thali and snacks.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>Main Market Road, Near Bus Stand</p>
+        <p>Your Town, Uttar Pradesh - 243xxx</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><a href="tel:+919999999999">+91 99999 99999</a></p>
+        <p><a href="https://wa.me/919999999999" target="_blank">WhatsApp Order</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Mon - Sun: 8:00 AM - 11:00 PM</p>
+        <p>Sunday Brunch: 10:00 AM - 3:00 PM</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Swad Restaurant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Menu category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active button
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        menuItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

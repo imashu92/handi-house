@@ -1,10 +1,10 @@
 # Handi House — Website
 
-A fast, mobile-friendly website for a pure-veg family restaurant in **Shipur, Uttar Pradesh 221020**.
+A fast, mobile-friendly website for a non-veg family restaurant in **Shipur, Uttar Pradesh 221020** — famous for Chicken &amp; Mutton Biryani, rich naan curries like Mutton Rogan Josh and Chicken Butter Masala, and tandoori starters.
 
 ## Features
 
-- Pure vegetarian Indian menu with category filters
+- Non-veg North Indian menu (Biryani, Naan & Curries, Tandoor & Starters, Breads & Rice, Sweets & Drinks) with category filters and a Veg Only filter
 - WhatsApp ordering (the most popular ordering channel in India)
 - Affordable pricing display
 - Responsive design for phones, tablets and desktop
@@ -19,6 +19,7 @@ A fast, mobile-friendly website for a pure-veg family restaurant in **Shipur, Ut
 | Menu | `menu.html` |
 | About | `about.html` |
 | Contact | `contact.html` |
+| Image credits | `credits.html` |
 
 ## Run locally
 
@@ -34,14 +35,16 @@ python3 -m http.server 8000
 ## Contact details on the site
 
 - **Restaurant:** Handi House
-- **Phone / WhatsApp:** +91 89085 68578 (`918908568578`)
+- **Phone / WhatsApp:** +91 99182 46005 (`919918246005`)
 - **Address:** Shipur, Uttar Pradesh 221020
 
 To change any of these, search the HTML files for the values above.
 
 ## Images
 
-The `images/` folder currently contains placeholder `.svg` files. Replace them with real photos and update the file extension in the HTML if needed.
+The `images/` folder contains real food photos sourced from [Wikimedia Commons](https://commons.wikimedia.org/) under open licenses (CC0, CC BY, CC BY-SA, public domain). They were cropped, resized and compressed for the web.
+
+Full attribution is listed on the site at `credits.html` (linked in every footer) and in [CREDITS.md](CREDITS.md).
 
 ## Automatic deployment (GitHub Pages)
 

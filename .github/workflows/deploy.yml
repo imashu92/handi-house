@@ -44,13 +44,18 @@ jobs:
           git fetch origin refs/heads/main:refs/remotes/origin/main --force
 
           # Production files always come from main
-          git archive refs/remotes/origin/main \
-            index.html menu.html about.html contact.html css js images \
-            | tar -x -C /tmp/site/root
+          # (only include files that exist on main, so new files on develop don't break staging deploys)
+          paths=""
+          for p in index.html menu.html about.html contact.html credits.html css js images; do
+            if git cat-file -e "refs/remotes/origin/main:$p" 2>/dev/null; then
+              paths="$paths $p"
+            fi
+          done
+          git archive refs/remotes/origin/main $paths | tar -x -C /tmp/site/root
 
           # Staging files come from develop, with a visible preview banner
           if [ "${{ steps.target.outputs.is_staging }}" = "true" ]; then
-            cp -r index.html menu.html about.html contact.html css js images /tmp/site/staging/
+            cp -r index.html menu.html about.html contact.html credits.html css js images /tmp/site/staging/
             for f in /tmp/site/staging/*.html; do
               sed -i 's|<body>|<body>\n<div style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#111;color:#fff;text-align:center;padding:8px 10px;font-family:Arial,sans-serif;font-size:13px">STAGING PREVIEW — develop branch (internal testing only)</div>|' "$f"
             done
